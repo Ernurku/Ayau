@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#200b18"><title>Для тебя</title><link rel="stylesheet" href="style.css?v=20261231f"></head>
+<body><main class="experience">
+<div class="sky" aria-hidden="true"><div class="light one"></div><div class="light two"></div><div id="dust"></div></div>
+<section id="bouquetView" class="view bouquet-view">
+<div id="stage" class="stage" aria-label="Интерактивный букет">
+<img class="base" src="layers/clean-base.png" draggable="false" alt="">
+<div id="flowers"></div><button id="bowSecret" class="bow-secret" aria-label="Секрет на ленте"><span>✧</span></button><div id="sparkles" class="sparkles" aria-hidden="true"></div>
+</div>
+<div class="message-space"><div id="message" class="message" aria-live="polite"></div></div>
+</section>
+<section id="quizView" class="view chapter" hidden>
+<div class="chapter-inner"><p class="kicker" data-ui="quizTitle">А ты помнишь?</p><h1 id="question"></h1><div id="answers" class="options"></div><p id="feedback" class="feedback" aria-live="polite"></p><div id="quizActions" class="actions" hidden><button id="quizNext" class="action">Дальше</button><button id="quizMore" class="action">Ещё вопросы</button><button id="quizAdvance" class="action" data-ui="toLetter">К письму</button></div></div>
+</section>
+<section id="chatView" class="view chapter" hidden>
+<div class="chapter-inner"><h1 data-ui="wordsTitle">Те самые слова</h1><p id="momentTitle" class="moment-title"></p><div id="chatCard" class="chat-card"></div><div id="chatActions" class="actions"><button id="chatNext" class="action" data-ui="more">Ещё</button><button id="chatMore" class="action">Ещё наши моменты</button><button id="chatAdvance" class="action" data-ui="toQuestions">Пойти дальше</button></div></div>
+</section>
+<section id="letterView" class="view chapter" hidden>
+<div class="chapter-inner letter-inner">
+<div id="letterScene" class="letter-scene">
+<img class="letter-base" src="layers/clean-base.png" alt="" draggable="false">
+<div id="letterFlowers"></div>
+<button id="envelope" class="envelope" aria-label="Открыть письмо"><span class="seal" aria-hidden="true">♥</span></button>
+</div>
+<div id="letter" class="letter" hidden><button id="letterSecret" class="letter-secret" aria-label="Блёстка письма">✧</button><h1 data-ui="letterTitle"></h1><p data-ui="letterText"></p></div>
+</div></section><nav id="trailNav" class="trail-nav" hidden aria-label="Навигация по истории"><button id="trailBack" data-ui="back">Назад</button><button id="trailForward" data-ui="forward" hidden>Вперёд</button></nav><div id="cue" class="cue" aria-hidden="true">➜</div><div class="bottom-area"><div id="hint" class="hint" aria-live="polite">Нажимай на цветы 💗</div><button id="continue" class="action" data-ui="continue" hidden>Что там дальше?</button>
+<nav id="endNav" class="end-nav" hidden><button id="replay" data-ui="replay">Посмотреть снова</button></nav></div>
+<button id="heartSecret" class="heart-secret" aria-label="Секретное сердечко"><span>♥</span></button><dialog id="secretDialog" class="secret-dialog"><div class="secret-content"><div class="secret-heart" aria-hidden="true">♥</div><h2 id="secretTitle"></h2><p id="secretText"></p><button id="secretClose" class="action">Закрыть</button></div></dialog></main><script src="content.js?v=20261231f"></script><script src="app.js?v=20261231f"></script></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
