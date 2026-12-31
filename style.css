@@ -96,7 +96,7 @@ p{line-height:1.55;color:#f0cdd2}
 .letter-scene .envelope{position:absolute;left:50%;top:53%;margin:0;transform:translate(-50%,-50%);animation:letterEnvelope 1.3s 1.6s both}
 .letter-inner .letter{animation:letterRise 1.3s ease both}
 .letter-inner.opened .letter-scene{width:min(42vw,150px);transition:width 1s}
-@keyframes flowerLeave{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),-28%) scale(1.5) rotate(var(--rot))}}
+@keyframes flowerLeave{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.22) rotate(var(--rot))}}
 @keyframes wrapFade{to{opacity:.15}}
 @keyframes letterEnvelope{from{opacity:0;transform:translate(-50%,30%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.letter-flower,.letter-base,.letter-scene .envelope{animation-duration:.01ms!important;animation-delay:0ms!important}}
@@ -167,7 +167,7 @@ body{background:linear-gradient(145deg,#351829 0%,#28121f 48%,#1b0b16 100%)}
 .light.one{left:-38%;top:-38%}.light.two{right:-38%;bottom:-38%}
 .chapter{min-height:calc(100svh - 92px - env(safe-area-inset-bottom));width:100%;padding:50px 0 12px}
 .chapter-inner{width:min(100%,460px);padding:16px 8px}
-.stage{width:min(88vw,390px,calc((100svh - 285px)*.8));min-width:min(68vw,230px);overflow:hidden;contain:layout paint;transform:translateZ(0)}
+.stage{width:min(88vw,390px,calc((100svh - 285px)*.8));min-width:min(68vw,230px);overflow:visible;contain:layout;transform:translateZ(0)}
 .base,.flower,.flight{backface-visibility:hidden}
 .bottom-area{padding-bottom:calc(8px + env(safe-area-inset-bottom));min-height:calc(60px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#210c1999 50%,#210c19b8)}
 .heart-secret{right:max(10px,env(safe-area-inset-right));}

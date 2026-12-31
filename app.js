@@ -1,8 +1,13 @@
 const C=window.STORY_CONTENT, U=C.ui;
 const points=[[26.25,27.22],[50,19.06],[73.75,27.22],[20,49.39],[43.75,38.89],[68.75,48.22],[40,57.56]];
+const flowerFrames=[[57,119,260,262],[231,52,268,273],[407,135,248,260],[29,305,245,243],[177,207,310,288],[377,302,262,266],[190,393,250,252]];
 const notes=C.notes;
 const $=id=>document.getElementById(id), stage=$("stage"),message=$("message");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+function placeFlowerSprite(img,i){
+ const [left,top,width,height]=flowerFrames[i];
+ img.style.cssText="inset:auto;left:"+(left/720*100)+"%;top:"+(top/900*100)+"%;width:"+(width/720*100)+"%;height:"+(height/900*100)+"%;right:auto;bottom:auto;object-fit:contain;transform-origin:50% 50%";
+}
 let unlocked=false;
 let historyList=[{type:"bouquet",index:0}],cursor=0,visited=[],wrappers=[],idle,showTimer,letterTimer,opened=false,solved=new Set(),wrong=new Map();
 function hideCue(){
@@ -37,23 +42,25 @@ function pick(i){
  if(historyList[cursor].type!=="bouquet"||visited.includes(i))return;
  visited.push(i);hideCue();
  const w=wrappers[i],[x,y]=points[i],img=w.querySelector("img");
- const flight=img.cloneNode();flight.className="flight";flight.draggable=false;
+ const flight=img.cloneNode();flight.className="flight";flight.src="layers/flower-sprite-"+i+".png";flight.draggable=false;
+ placeFlowerSprite(flight,i);
  const sx=Number(w.dataset.dx||0),sy=Number(w.dataset.dy||0);
- flight.style.setProperty("--cx",(x+sx)+"%");flight.style.setProperty("--cy",(y+sy)+"%");
  stage.append(flight);w.classList.add("used");img.style.visibility="hidden";
- // Let the bloom lift just above its bouquet position instead of travelling to the phone edges.
- const dx=(x<48?-1:1)*(4+Math.random()*4),dy=-12-Math.random()*7;
+ // Animate the cropped bloom itself so its transparent full-canvas rectangle cannot hit the screen edge.
+ const dx=(x<48?-1:1)*(stage.clientWidth*(.035+Math.random()*.02));
+ const dy=-stage.clientHeight*(.16+Math.random()*.06);
+ const startX=sx/100*stage.clientWidth,startY=sy/100*stage.clientHeight;
  if(reduced.matches)flight.remove();
  else{
   const anim=flight.animate([
-   {transform:"translate("+sx+"%,"+sy+"%) scale(1)",opacity:1},
-   {transform:"translate("+dx*.3+"%,-4%) scale(1.08) rotate("+dx*.8+"deg)",opacity:1,offset:.32},
-   {transform:"translate("+dx+"%,"+dy+"%) scale(1.22) rotate("+dx*3.2+"deg) rotateY(22deg)",opacity:0}
+   {transform:"translate("+startX+"px,"+startY+"px) scale(1) rotate(0deg)",opacity:1},
+   {transform:"translate("+(startX+dx*.3)+"px,"+(startY+dy*.28)+"px) scale(1.08) rotate("+(x<48?-8:8)+"deg)",opacity:1,offset:.32},
+   {transform:"translate("+(startX+dx)+"px,"+(startY+dy)+"px) scale(1.22) rotate("+(x<48?-24:24)+"deg) rotateY(22deg)",opacity:0}
   ],{duration:1150,easing:"cubic-bezier(.22,.65,.28,1)",fill:"forwards"});
   anim.onfinish=()=>flight.remove();anim.oncancel=()=>flight.remove();
  }
  burst(x+sx,y+sy);
- const amount=visited.length*1.45,base=stage.querySelector(".base");
+ const amount=Math.min(visited.length*.55,2.5),base=stage.querySelector(".base");
  base.style.transform="scaleX("+(1+visited.length*.012)+")";
  base.style.opacity=String(Math.max(.12,1-visited.length*.125));
  wrappers.forEach((el,j)=>{
@@ -86,8 +93,8 @@ function renderLetter(){
  const base=$("letterScene").querySelector(".letter-base");
  base.style.animation="none";void base.offsetWidth;base.style.animation="";
  points.forEach(([x,y],i)=>{
-  const img=document.createElement("img");img.src="layers/flower-"+i+".png";img.className="letter-flower";img.alt="";img.draggable=false;
-  img.style.setProperty("--delay",i*.10+"s");img.style.setProperty("--dx",(x<50?-60:60)+"%");
+  const img=document.createElement("img");img.src="layers/flower-sprite-"+i+".png";img.className="letter-flower";img.alt="";img.draggable=false;placeFlowerSprite(img,i);
+  img.style.setProperty("--delay",i*.10+"s");img.style.setProperty("--dx",((x<50?-1:1)*$("letterScene").clientWidth*.12)+"px");img.style.setProperty("--dy",(-$("letterScene").clientHeight*.12)+"px");
   img.style.setProperty("--rot",(x<50?-25:25)+"deg");img.style.setProperty("--x",x+"%");img.style.setProperty("--y",y+"%");
   $("letterFlowers").append(img);
  });
