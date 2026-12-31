@@ -41,13 +41,14 @@ function pick(i){
  const sx=Number(w.dataset.dx||0),sy=Number(w.dataset.dy||0);
  flight.style.setProperty("--cx",(x+sx)+"%");flight.style.setProperty("--cy",(y+sy)+"%");
  stage.append(flight);w.classList.add("used");img.style.visibility="hidden";
- const dx=(x<48?-1:1)*(45+Math.random()*12),dy=-22-Math.random()*16;
+ // Let the bloom lift just above its bouquet position instead of travelling to the phone edges.
+ const dx=(x<48?-1:1)*(4+Math.random()*4),dy=-12-Math.random()*7;
  if(reduced.matches)flight.remove();
  else{
   const anim=flight.animate([
    {transform:"translate("+sx+"%,"+sy+"%) scale(1)",opacity:1},
-   {transform:"translate("+dx*.24+"%,-7%) scale(1.24) rotate("+dx*.1+"deg)",opacity:1,offset:.32},
-   {transform:"translate("+dx+"%,"+dy+"%) scale(1.8) rotate("+dx*1.45+"deg) rotateY(48deg)",opacity:0}
+   {transform:"translate("+dx*.3+"%,-4%) scale(1.08) rotate("+dx*.8+"deg)",opacity:1,offset:.32},
+   {transform:"translate("+dx+"%,"+dy+"%) scale(1.22) rotate("+dx*3.2+"deg) rotateY(22deg)",opacity:0}
   ],{duration:1150,easing:"cubic-bezier(.22,.65,.28,1)",fill:"forwards"});
   anim.onfinish=()=>flight.remove();anim.oncancel=()=>flight.remove();
  }

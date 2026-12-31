@@ -190,3 +190,9 @@ body{background:linear-gradient(145deg,#351829 0%,#28121f 48%,#1b0b16 100%)}
   .message-space{height:84px}
   .chapter{padding-top:48px}
 }
+@media(max-width:600px){
+  /* Start long story screens near the top instead of vertically centering their content. */
+  .chapter{justify-content:flex-start;align-items:flex-start;min-height:calc(100svh - env(safe-area-inset-bottom));padding-top:max(18px,env(safe-area-inset-top))}
+  .chapter-inner{margin:0 auto}
+  .heart-secret{top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right))}
+}
