@@ -157,3 +157,36 @@ p{line-height:1.55;color:#f0cdd2}
 @media(prefers-reduced-motion:reduce){.floating-heart{display:none}.heart-secret span,.bow-secret span,.letter-secret,.secret-content,.secret-heart{animation:none!important}}
 .heart-secret[hidden]{display:none!important}
 .secret-content p{white-space:pre-wrap}
+
+/* Stable phone canvas: keep the artwork inside the viewport and the backdrop still. */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{background:linear-gradient(145deg,#351829 0%,#28121f 48%,#1b0b16 100%)}
+.experience{width:100%;max-width:100vw;min-height:100vh;min-height:100svh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.sky{background:radial-gradient(ellipse at 50% 38%,#593047 0%,#351628 50%,#1d0c18 100%)}
+.light{filter:blur(30px);opacity:.25;animation:none!important;will-change:auto}
+.light.one{left:-38%;top:-38%}.light.two{right:-38%;bottom:-38%}
+.chapter{min-height:calc(100svh - 92px - env(safe-area-inset-bottom));width:100%;padding:50px 0 12px}
+.chapter-inner{width:min(100%,460px);padding:16px 8px}
+.stage{width:min(88vw,390px,calc((100svh - 285px)*.8));min-width:min(68vw,230px);overflow:hidden;contain:layout paint;transform:translateZ(0)}
+.base,.flower,.flight{backface-visibility:hidden}
+.bottom-area{padding-bottom:calc(8px + env(safe-area-inset-bottom));min-height:calc(60px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#210c1999 50%,#210c19b8)}
+.heart-secret{right:max(10px,env(safe-area-inset-right));}
+.chat-card,.letter{max-width:100%;overflow-wrap:anywhere}
+.bubble{max-width:88%;overflow-wrap:anywhere}
+@media(max-width:600px){
+  .experience{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  .stage{width:min(82vw,calc((100svh - 300px)*.8),350px);min-width:min(68vw,220px)}
+  .message-space{width:100%;height:clamp(88px,14svh,126px);padding-inline:4px}
+  .chapter{padding-top:56px;padding-bottom:16px}
+  .chapter-inner{padding-inline:4px}
+  .chat-card,.letter{padding:16px;margin:12px 0 18px;border-radius:22px}
+  .bubble{padding:11px 14px;max-width:90%}
+  .options button,.plan-list button{min-height:48px}
+  .actions{gap:8px}
+  .actions .action{padding-inline:16px}
+}
+@media(max-height:650px){
+  .stage{width:min(74vw,calc((100svh - 245px)*.8),320px)}
+  .message-space{height:84px}
+  .chapter{padding-top:48px}
+}
